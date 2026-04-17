@@ -1,0 +1,3 @@
+## Parámetro Lógico
+
+Solo puede almacenar 2 posibles valores **true** o **false**.

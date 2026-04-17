@@ -1,0 +1,20 @@
+# ¿Cómo asignar un horario a un Legajo?
+
+Para asignar un horario a un Legajo, debe realizar los siguientes pasos:
+
+    - Acceder al módulo ![image](../../../Nomad/Imagenes/tiempos.gif), en la sección Operaciones Principales ![image](../../../Nomad/Imagenes/operacionesPrincipales.gif), entrar a la opción Legajos de Tiempos Trabajados.
+    - En la pantalla Filtro de Legajos - Tiempos Trabajados, indicar el legajo utilizando los filtros presentados y presionar el botón Filtrar ![image](../../../Nomad/Imagenes/btnFiltrar2.gif).
+    - Luego, en la pantalla Consultar Legajo - Tiempos Trabajados, se pueden observar algunos datos del Legajo, a modo informativo, y luego, en la sección de abajo, los datos relativos a Tiempos Trabajados, que se actualizan desde aquí, como ser: Número de Legajo Reloj (puede coincidir o no con el Nro. de Legajo, ya que depende de los Relojes), Nro. de Tarjeta, Último Horario y Fecha de Inicio de dicho Horario, entre otros atributos. Presione el botón Modificar ![image](../../../Nomad/Imagenes/btnModificar.gif), para cargar los datos que allí aparecen.
+    - Desde la dependencia Horarios, aparecerá una pantalla como la siguiente, para asignar el horario al legajo, presione el botón Agregar ![image](../../../Nomad/Imagenes/btnAgregar.gif). Luego, seleccione el horario deseado desde la lista Horarios e indique el mismo en las fechas requeridas.
+    - Después, presione el botón Aceptar ![image](../../../Nomad/Imagenes/btnAceptar.gif), Volver ![image](../../../Nomad/Imagenes/btnVolver.gif) y Guardar ![image](../../../Nomad/Imagenes/btnGuardar.gif) para que sean efectivos los cambios.
+
+{{ wiki:Imagenes/frmModificarHorario.gif }}
+
+En este formulario, se puede observar para un Mes determinado (se puede avanzar o retroceder), que el Legajo tiene asignado un Horario, y al posicionarse sobre el mismo se observa en la ventana situada abajo a la izquierda que el mismo inicia el 01/09/2010 y no tiene Fecha Fin, es decir, hasta la actualidad. También a la derecha se pueden observar las Referencias, tanto de Horarios como de Licencias y Turnos que componen los Horarios.
+En este caso, se puede ver que ese Horario está compuesto por 2 Turnos (última línea del gráfico), en donde Sábados y Domingos tiene el Turno Descanso, y de Lunes a Viernes, haciendo scroll sobre las Referencias o posicionándose sobre cualquier punto del gráfico en donde esté ese Turno, tiene el Turno Turno0918.
+
+Además, si bien en esta función sólo se puede trabajar sobre los Horarios, se muestran las Licencias que tenga asignadas el Personal (penúltima línea del gráfico) para tener una visión global de la Esperanza Horaria de la Persona.
+
+En caso de asignarle a un legajo un horario de tipo rotativo, también tiene que indicar la escuadra. Dependiendo la escuadra asignada, el turno comienza según se definió en el horario rotativo y escuadra especificados.
+
+

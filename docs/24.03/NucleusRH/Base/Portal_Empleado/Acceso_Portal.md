@@ -1,0 +1,4 @@
+# Acceso a las funcionalidades de Workflow dentro del Portal del Empleado
+
+Para que un empleado pueda ejecutar un Workflow dentro del portal, dicho empleado debe estar agregado a un nodo del organigrama que tiene asignado el workflow, considerando ademaás que dicho nodo esté marcado como "puede iniciar". Para agregar personas a un nodo, seguir las siguientes instrucciones [Agregar Personas a un organigrama](wiki:NucleusRH.Base.Portal_Empleado.AgregarPersonas).
+Si no tiene asignado un organigrama al nodo, previamente a asignar a la persona, debe indicar con que organigrama trabajará el workflow. Para eso, seguir los siguientes pasos  [Asignar un organigrama a un Workflw](wiki:NucleusRH.Base.Portal_Empleado.AsignarOrgAWF) 

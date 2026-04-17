@@ -1,0 +1,12 @@
+# Cambios de Turnos
+
+Este informe muestra los cambios de turnos realizados de un legajo.
+
+Para obtener este informe, se deben seguir los siguientes pasos:
+
+  - Acceder al módulo ![image](../../../Nomad/Imagenes/tiempos.gif), en la sección Reportes ![image](../../../Nomad/Imagenes/reportes.gif), entrar a la opción 104-Cambios de Turnos.
+  - En la pantalla siguiente, se seleccionan ciertos atributos para llegar a obtener una lista de Legajos Filtrados para los cuales se necesita obtener la información.
+  - Presionar el botón Aceptar para visualizar el listado.
+
+![image](Imagenes/InformeCambiosTurnos1.gif)
+

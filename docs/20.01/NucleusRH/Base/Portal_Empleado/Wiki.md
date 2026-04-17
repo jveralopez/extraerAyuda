@@ -1,0 +1,6 @@
+# Wiki/Contenido
+
+Las páginas Wiki permiten definir contenidos que pueden ser editados, utilizando lenguaje wiki. Dentro de estas páginas se puede definir diferente información, pudiendo incluir imágenes, enlaces a otras páginas (internas o externas), etc.  
+Al crear una página de Tipo Wiki, se presenta la siguiente imagen, desde la cual se puede ingresar el contenido wiki.  
+
+{{img}}

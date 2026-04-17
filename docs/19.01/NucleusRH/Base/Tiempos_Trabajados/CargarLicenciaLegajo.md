@@ -1,0 +1,17 @@
+# ¿Cómo cargar licencias a un Legajo?
+
+Mediante esta función, se permite cargar las Licencias correspondientes a un Legajo determinado, que a diferencia de las Novedades, son para días completos.
+
+Para cargar una licencia a un Legajo, debe realizar los siguientes pasos:
+
+    - Acceder al módulo ![image](../../../Nomad/Imagenes/tiempos.gif), en la  sección Operaciones Principales ![image](../../../Nomad/Imagenes/operacionesPrincipales.gif), entrar a la opción Legajos de Tiempos Trabajados.
+    - En la pantalla Filtro de Legajos - Tiempos Trabajados, indicar el legajo utilizando los filtros presentados y presionar el botón Filtrar ![image](../../../Nomad/Imagenes/btnFiltrar2.gif).
+    - Luego, en la pantalla Consultar Legajo - Tiempos Trabajdos, presione el botón Modificar ![image](../../../Nomad/Imagenes/btnModificar.gif).
+    - Desde la dependencia Licencias, aparecerá una pantalla como la siguiente, presione el botón Agregar ![image](../../../Nomad/Imagenes/btnAgregar.gif). Luego, seleccione el tipo de licencia a asociar desde la lista Licencias e indique la misma en las fechas requeridas.
+    - Después, presione el botón Aceptar ![image](../../../Nomad/Imagenes/btnAceptar.gif), Volver ![image](../../../Nomad/Imagenes/btnVolver.gif) y Guardar ![image](../../../Nomad/Imagenes/btnGuardar.gif) para que sean efectivos los cambios.
+
+{{ wiki:Imagenes/frmLicencias.gif }}
+
+En este ejemplo, se puede observar una Licencia por Accidente, que abarca del 27 al 30 de Septiembre. Una vez registrada la Licencia, el sistema automáticamente la contempla para generar la Esperanza Horaria del Legajo, por lo tanto, si bien la Persona esos días no va a tener Fichadas, el Sistema no la considera Ausente, sino Ausente por Accidente. La Licencia imputada al Legajo, no sólo será tenida en cuenta para la operatoria del módulo de Tiempos Trabajados sino que la misma pasará a ser considerada por el resto de los módulos del Sistema.
+
+

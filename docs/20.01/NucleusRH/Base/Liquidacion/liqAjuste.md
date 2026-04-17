@@ -1,0 +1,31 @@
+## ¿Cómo realizar una liquidación de ajuste?
+
+La liquidación cuando está marcada (tildada) que es de Ajuste, significa que se van a calcular conceptos que estén marcados (tildados) que son de Ajuste.
+
+![image](Imagenes/Liq ajuste 1.JPG)
+
+Para verificar que los conceptos que se desean, calculen su valor en este tipo de liquidación, seleccionar 1 legajo representativo, e ir a Ver detalle de recibo (previamente procesado).  
+También se puede utilizar el reporte 113-Listado de conceptos por persona, para verificar que conceptos se están calculando.
+
+![image](Imagenes/Liq ajuste 2.JPG)
+
+Aquí se visualiza la base de conceptos, si se evidencia que hay conceptos que no devuelven valor, se debe verificar si los conceptos están tildados que son de ajuste.
+
+![image](Imagenes/Liq ajuste 3.JPG)
+
+**__Para verificar los conceptos que se liquidan en liquidación de ajuste__**  
+Modulo Liquidación / Configuración y ABMs de liquidación / Conceptos:
+
+![image](Imagenes/Liq ajuste 4.JPG)
+
+Filtrar los conceptos a verificar:  
+![image](Imagenes/Liq ajuste 5.JPG)
+
+Una vez filtrados, se visualizara en la pestaña Datos principales del concepto en cuestión, la opción Concepto de ajuste.
+Si no está tildado >> no se liquida en la liquidación de ajuste
+Si está tildado >> se liquida en la liquidación de ajuste
+Para tildarlo: Hacer clic en modificar, tildar y guardar.
+
+![image](Imagenes/Liq ajuste 6.JPG)
+
+Reprocesar la liquidación en cuestión y verificar.

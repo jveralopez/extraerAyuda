@@ -1,0 +1,208 @@
+# Funciones accesibles desde la fórmula de un concepto
+
+#### Funciones de LiqUtilBase
+
+^Retorna^Nombre^Parámetros^Descripción^Ejemplo de uso^
+||Info|(string msg)|Muestra un mensaje de información (azul) en el proceso batch|
+||Err|(string msg)|Muestra un mensaje de error (rojo) en el proceso batch|
+||Warning|(string msg)|Muestra un mensaje de advertencia (amarillo) en el proceso batch|
+|double|ToHours|(int timeloco)|Convierte a Horas|
+|double|Max|(double a, double b)|Devuelve el máximo entre dos valores|
+|double|Min|(double a, double b)|Devuelve el mínimo entre dos valores|
+|bool|IsDigit|(char c)|Devuelve true o false si el carácter del parámetro es dígito|
+|double|Str2Dbl|(string d)|Convierte la cadena a double|
+|DateTime|Str2Date|(string d)|Convierte la cadena a fecha|
+|string|Dbl2Str|(double d)|Convierte un double a cadena|
+|string|Date2Str|(DateTime d)|Convierte fecha a cadena|
+|string|RTrim|(string s)|Devuelve una cadena sin espacios en blanco a la derecha|
+|string|LTrim|(string s)|Devuelve una cadena sin espacios en blanco a la izquierda|
+|string|Trim|(string s)|Devuelve una cadena sin espacios en blanco|
+|int|ParseInt|(string s)|Convierte cadena a entero|
+|int|ParseInt|(double d)|Convierte double a entero|
+|double|Round|(double n, int d)|Redondea un double a la cantidad de enteros que se especifiquen|
+|int|Round|(double n)|Redondea un double sin mostrar decimales|
+|int|Day|(DateTime fecha)|Día de una fecha|
+|int|Month|(DateTime fecha)|Mes de una fecha|
+|int|Year|(DateTime fecha)|Año de una fecha|
+|DateTime|Date| |Propiedad, devuelve la fecha de hoy|
+|DateTime|Date|( int dia, int mes, int anio )|Devuelve el objeto fecha del día, mes y año especificado|
+|DateTime|LastDateMonth|(DateTime fecha)|Devuelve la ultima fecha del mes|
+|DateTime|FirstDateMonth|(DateTime fecha)|Devuelve la primera fecha del mes|
+|int|DiffYears|(DateTime desde, DateTime hasta)|Devuelve la cantidad de años entre fechas|ax_edad = DiffYears(Legajo.FechaNacimiento, Liquidacion.Fecha);|
+|int|DiffMonths|(DateTime d1, DateTime d2)|Devuelve la cantidad de meses entre fechas|
+|int|DiffDays|(DateTime d1, DateTime d2)|Devuelve la cantidad de días entre fechas|
+|DateTime|AddDays|(DateTime fecha, int n)|Agrega a una fecha los días especificados|
+|DateTime|AddMonths|(DateTime fecha, int n)|Agrega a una fecha los meses especificados|
+|DateTime|AddYears|(DateTime fecha, int n)|Agrega a una fecha los años especificados|
+|DateTime|nulldate| |Devuelve el valor mínimo de fecha |
+|DateTime|NullDate|()|Devuelve el valor mínimo de fecha |
+|bool|IsNull|(DateTime fecha)|Devuelve true o false si la fecha es igual a la fecha mínima permitida|
+|bool|IsNull|(string cadena)|Devuelve true o false si la cadena es null o si es vacía|
+|bool|IsNull|(int valor)|Devuelve true o false si el entero es 0|
+|bool|IsNull|(double valor)|Devuelve true o false si el double es 0|
+|double|ToDouble|(bool datain)|Convierte el boolean en double|
+|double|ToDouble|(double datain)|Devuelve el mismo double|
+|double|ToDouble|(int datain)|Convierte el entero en double|
+|double|ToDouble|(string datain)|Convierte la cadena en double|
+|double|ToDouble|(DateTime datain)|Convierte la fecha en double|
+|int|ToMeses|(int pPeriodo)|Devuelve la cantidad de meses del periodo|
+|int |ToPeriodo|(int pMeses)|Devuelve el periodo de una cantidad de meses|
+//
+  
+
+#### Funciones de Adic
+
+**Funciones de antigüedad y días laborales**
+^Retorna^Nombre^Parámetros^Descripción^
+|DateTime|FechaAntiguedad| |Devuelve la fecha del calculo de antigüedad del legajo|
+|int|AntiguedadAnios| |Devuelve los años de antigüedad|
+|int|AntiguedadMeses| |Devuelve los meses de antigüedad|
+|int|AntiguedadDias| |Devuelve los días de antigüedad|
+|int|AntiguedadVacAnios| |Devuelve la cantidad de años entre la fecha de antigüedad y el ultimo día del año si no esta egresado o la fecha de egreso si lo esta|
+|int|AntiguedadVacDias| |Devuelve la cantidad de días entre la fecha de antigüedad y el ultimo día del año si no esta egresado o la fecha de egreso si lo esta|
+|int|DiasNoTrabajados|(int periodo)|Devuelve la cantidad de días no trabajados en el periodo|
+|int|DiasNoTrabajadosCargo|(int periodo)|Idem anterior pero considerando fecha de cargo en vez de fecha de ingreso del legajo|
+|int|DiasTrabajados|(int periodo)|Devuelve los días trabajados para el periodo|
+|int|DiasTrabajadosCargo|(int periodo)|Devuelve los días trabajados para el periodo en el cargo|
+|int|DiasTrabajadosLegales|(int periodo)|Devuelve días trabajados proporcionales considerando meses de 30 días|
+|int|DiasTrabajados|(int periodoInicial, int periodoFinal)|Días trabajados desde un periodo inicial hasta un periodo final|
+|int|DiasTrabajadosCargo|(int periodoInicial, int periodoFinal)|Días trabajados en cargo desde un periodo inicial hasta un periodo final|
+|int|DiasTrabajadosLegal|(int periodoInicial, int periodoFinal)|Días trabajados desde un periodo inicial hasta un periodo final proporcionales considerando meses de 30 días|
+|int|DiasTrabajadosLegalCargo|(int periodoInicial, int periodoFinal)|Días trabajados en cargo desde un periodo inicial hasta un periodo final proporcionales considerando meses de 30 días|
+|int|DiasNoTrabajados|(int periodoInicial, int periodoFinal)|Días no trabajados desde un periodo inicial hasta un periodo final|
+|int|DiasNoTrabajadosCargo|(int periodoInicial, int periodoFinal)|Días no trabajados en cargo desde un periodo inicial hasta un periodo final|
+|int|DiasTrabajadosLegales|(int periodoInicial, int periodoFinal)|Misma función que Días Trabajados Legal|
+|int|DiasTrabajadosLegalesCargo|(int periodoInicial, int periodoFinal)|Misma función que Días Trabajados Legal Cargo|
+  
+**Funciones de sueldo, categoría y adicionales**
+^Retorna^Nombre^Parámetros^Descripción^Ejemplo de uso^
+|double|SueldoBasicoPersona|()|Devuelve la ultima remuneración si esta fuera de convenio|
+|double|SueldoBasicoCategoria|()|Devuelve el valor del sueldo de la categoría del legajo|Adic.SueldoBasicoCategoria()|
+|double|SueldoBasicoCargo|()|Devuelve el valor del sueldo de la categoría del cargo del legajo|
+||VerificarConceptoCargo|()|si el cargo es nulo lanza una excepción|
+|CONVENIO_DDO|GetConvenioByCode|(string Convenio)|Devuelve el convenio a partir de un código si no lo encuentra devuelve null|
+|CATEG_DDO|GetCategByCode|(string Convenio, string Categoria)|Devuelve una categoría a partir de un código de convenio y código de categoría, si no la encuentra devuelve null|CabeceraDeCodificadoraDDO.CATEG_DDO categ_4_1;categ_4_1 = Adic.GetCategByCode("1", "4.1");ax_basico4_1 = categ_4_1.SuplementoCategoria1;|
+|ANTIG_DDO|GetCategAntigByCode|(string Convenio, string Categoria, int Antiguedad)|Devuelve una antigüedad a partir de un código de convenio, código de categoría y años de antiguedad, si no la encuentra devuelve null|
+|ADICIONAL_DDO|GetCategAdicByCode|(string Convenio, string Categoria, string CodAdicional)|Devuelve un adicional a partir de un código de convenio, código de categoría y código de adicional, si no la encuentra devuelve null|
+|double |Monto|(string Convenio, string Categoria)|Devuelve el valor del sueldo para el código convenio - categoría especificado, si no lo encuentra devuelve 0|Adic.Monto("1", "11")|
+|double |AdicionalCategoria|(string CodAdicional)|Devuelve el valor del sueldo para el convenio - categoría del legajo y el adicional especificado, si no lo encuentra devuelve 0|
+|double |Monto|(string Convenio, string Categoria, int Antiguedad)|Devuelve el valor del sueldo para el código convenio - categoría y años de antigüedad especificado, si no lo encuentra devuelve 0|
+|CATEG_DDO|GetCategoria|()|Devuelve la categoría actual del legajo, si no la encuentra devuelve null|
+|CATEG_DDO|GetCategoriaCargo|()|Devuelve la categoría actual del legajo de acuerdo al cargo, si no la encuentra devuelve null|
+|ArrayList |GetCategorias|(string CodigoConvenio)|Devuelve un arreglo con todas las categorías para un código de convenio, si no hay ninguna devuelve null|
+|double |SueldoBasicoCategoriaAntiguedad|(int antiguedad)|Devuelve el sueldo básico de la categoría según los años de antigüedad|
+  
+**Licencias**
+^Retorna^Nombre^Parámetros^Descripcion^Ejemplo de uso^
+|LICEN_PER_DDO[]|ObtenerLicencias|(DateTime f_desde, DateTime f_hasta)|Obtiene Licencias del empleado entre dos fechas|
+|LICEN_PER_DDO[]|ObtenerLicencias|(int periodo)|Obtiene Licencias del empleado en un periodo|
+|LICEN_PER_DDO[]|ObtenerLicencias|(string CodigoLicencia, int periodo)|Obtiene Licencias del empleado para un tipo de Licencia y periodo|
+|LICEN_PER_DDO[]|ObtenerLicencias|(string CodigoLicencia, DateTime f_desde, DateTime f_hasta)|Obtiene Licencia del empleado para un tipo de Licencia, entre dos fechas|
+|LICEN_PER_DDO[]|ObtenerLicencias|(string CodigoLicencia, int periodo, int dia_cierre)|Obtiene Licencia del empleado para un tipo de licencia, periodo y un día de cierre|
+|int|ObtenerCantidadDiasLicencia|(string CodigoLicencia, int periodo)|Obtiene la cantidad de días de licencias de un tipo en particular (tiene en cuenta si la liquidación es quincenal o mensual para limitar el periodo)|ax_cantExamen = Adic.ObtenerCantidadDiasLicencia("X",Liquidacion.Periodo);
+|int|ObtenerCantidadDiasLicencia|(string CodigoLicencia, int periodo, int dia_cierre)|Obtiene la cantidad de días de licencias de un tipo en particular con una fecha de corte (tiene en cuenta si la liquidación es quincenal o mensual para limitar el periodo)|
+|int|ObtenerCantidadDiasLicencia|(string CodigoLicencia, DateTime f_desde, DateTime f_hasta)|Obtiene la cantidad de dias de licencias de un tipo en particular en un rango de fechas|Ej. cantidad dias licencia "O" de todo un semestre: ax_diasausencias = Adic.ObtenerCantidadDiasLicencia("O", new DateTime(anioLiq,1,1), new DateTime(anioLiq,6,30));|
+|int|DiasLicencia|(string CodigoLicencia)|Devuelve los días de licencia dentro del mes o quincena de la liquidación.|
+|int|ObtenerCantidadDiasLicenciaTotal|(string CodigoLicencia, int periodo)|Obtiene la cantidad de dias de licencias totales de un tipo en particular sin importar el periodo de liquidacion (mensual o quincenal)|
+|LICEN_PER_DDO|ObtenerLicenciasFI|(string CodigoLicencia, DateTime f_desde, DateTime f_hasta)|Obtiene las licencias del tipo especifico (todas los tipos de licencias si se pasa null como codigo de licencia) que inician en el rango de fechas|
+|LICEN_PER_DDO|ObtenerLicenciasFI|(DateTime f_desde, DateTime f_hasta)|Obtiene todos las licencias que inician en el rango de fechas|
+|LICEN_PER_DDO|ObtenerLicenciasFI|(string CodigoLicencia, int Periodo)|Obtiene las licencias del tipo especifico (todas los tipos de licencias si se pasa null como codigo de licencia) que inician en el periodo|
+|LICEN_PER_DDO|ObtenerLicenciasFI|(int Periodo)|Obtiene todas las licencias que inician en el periodo|
+|int|CantidadDiasLicencia|(LICEN_PER_DDO LIC, int Periodo, int Base)|Obtiene la cantidad de días de licencia en el periodo para una licencia en particular y con una base de calculo para los dias del mes|
+|int|CantidadDiasLicencia|(LICEN_PER_DDO LIC, int Periodo)|Obtiene la cantidad de días de licencia en el periodo para una licencia en particular|
+|int|CantidadDiasNovedad|(DateTime FIni, DateTime FFin, int Periodo, int Base)|Obtiene la cantidad de días de novedad para un rango de fechas, un periodo y una base de calculo para los dias del mes|
+|int|CantidadDiasNovedad|(DateTime FIni, DateTime FFin, int Periodo)|Obtiene la cantidad de días de novedad para un rango de fechas, un periodo|
+|int|ObtenerCantidadDiasLicenciaTotalFI|(string CodigoLicencia, int periodo)|Obtiene la cantidad total de días de licencia que comienzan en el periodo, para el tipo de licencia especificado|
+|int|ObtenerCantidadDiasLicenciaTotalFIH|(string CodigoLicencia, int periodo)|Devuelve la cantidad de días totales que suman las licencias hábiles que empiezan en el periodo|
+|int|ObtenerCantidadDiasLicenciaTotalFI|(string CodigoLicencia, int periodo, int periodoCalculo, int Base)|Obtiene la cantidad total de días de licencia que comienzan en el periodo, para el tipo de licencia especificado en un periodo de calculo y una base.|
+|int|ObtenerCantidadDiasLicenciaTotalFI|(string CodigoLicencia, int periodo, int periodoCalculo)|Obtiene la cantidad total de dias de licencia que comienzan en el periodo, para el tipo de licencia especificado en un periodo de calculo|
+|int|ObtenerCantidadDiasLicenciaLegales|(string CodigoLicencia, int periodo, int dia_cierre, bool contarFebrero)|Obtiene la cantidad de dias de licencia legales para una licencia especifica, en un periodo con un dia de cierre y un booleano para indicar si se cuenta o no febrero como si tuviera 30 dias|
+|int|ObtenerCantidadDiasLicenciaLegalesHabil|(string CodigoLicencia, int periodo, int dia_cierre, bool contarFebrero,bool lav)|Obtiene la cantidad de días de licencia legales para una licencia especifica, en un periodo con un día de cierre y un booleano para indicar si se cuenta o no febrero como si tuviera 30 días, ademas del parametro booleano lav, si esta en true cuenta de lunes a viernes, en falso días hábiles de lunes a sábados|
+|LegajoEmpresaDDO.LICEN_CARGO_DDO[] |ObtenerLicenciasCargo|(string CodigoLicencia, DateTime f_desde, DateTime f_hasta)|Devuelve la lista de licencias de cargo del tipo CodigoLicencia que se solapen con el periodo indicado|
+|LegajoEmpresaDDO.LICEN_CARGO_DDO[] |ObtenerLicenciasCargoFI|(string CodigoLicencia, DateTime f_desde, DateTime f_hasta)|Devuelve la lista de licencias de cargo del tipo CodigoLicencia que comiencen dentro del periodo indicado|
+|int |DiasLicenciaCargo|(string CodigoLicencia)|Devuelve los días de licencia de cargo dentro del mes o quincena de la liquidación.|
+|int |DiasLicenciaCargoFI|(string CodigoLicencia)|Devuelve los días de licencia de cargo que inicien dentro del mes o quincena de la liquidación.|
+  
+**Anticipos**
+^Retorna^Nombre^Parámetros^Descripcion^
+|ANTICIPO_DDO|ObtenerAnticipoOtorgado|()|Obtiene un anticipo en estado "O", el primero encontrado|
+|ANTICIPO_DDO[]|ObtenerAnticiposOtorgados|()|Obtiene un arreglo con los anticipos en estado "O"|
+|ANTICIPO_DDO[]|ObtenerAnticiposADescontar|()|Obtiene los anticipos con estado "L" o "D"|
+|ANTICIPO_DDO|ObtenerAnticiposADescontar|(int Periodo)|Obtiene los anticipos con estado "L" o "D" en un periodo|
+|DESC_ANT_DDO[]|ObtenerDescuentosAnticipos|(ANTICIPO_DDO anticipo, string estado)|Obtiene los descuentos de un anticipo en el estado especificado|
+|DESC_ANT_DDO[]|ObtenerDescuentosAnticipos|(ANTICIPO_DDO anticipo, string estado, DateTime fechaDesde)|Obtiene los descuentos de un anticipo en el estado especificado y desde una fecha|
+|double|ObtenerTotalDescuentos|(ANTICIPO_DDO anticipo, string estado)|Obtiene la suma total de los descuentos de un anticipo en particular que tenga un estado especifico|
+|double|ObtenerTotalDescuentos|(ANTICIPO_DDO anticipo, string estado, DateTime fechaDesde)|Obtiene la suma total de los descuentos de un anticipo en particular que tenga un estado especifico y desde una fecha|
+|double|ObtenerTotalAnticipos|(ANTICIPO_DDO[] anticipos, string estado, DateTime fechaDesde)|Obtiene la suma total de la lista de anticipos en un estado en particular y desde una fecha|
+|double|ObtenerTotalAnticipos|(ANTICIPO_DDO[] anticipos, string estado)|Obtiene la suma total de la lista de anticipos en un estado en particular |
+| |OtorgarAnticipo|(ANTICIPO_DDO anticipo)|Agrega el anticipo al recibo|
+| |DescontarAnticipo|(DESC_ANT_DDO descuento)|Se descuenta el anticipo en el recibo|
+  
+**Parámetros**
+^Retorna^Nombre^Parámetros^Descripción^Ejemplo de uso^
+|double|ObtenerValorParametro|(string nombre, double valorDefault)|Obtiene el valor del parametro "nombre" entre los del legajo, sino devuelve el valor que se pasa por defecto|
+|double|ObtenerValorParametro|(string nombre)|Obtiene el valor del parametro "nombre" entre los del legajo, sino devuelve 0|
+|bool|ExisteValorParametro|(string nombre)|Devuelve true o false si el parametro existe o no|if (Adic.ExisteValorParametro("vs_afipzona"))|
+  
+**Embargos**
+^Retorna^Nombre^Parámetros^Descripción^Ejemplo de uso^
+|Recibos.CONC_LIQ_PER |ObtenerConcepto|(string Concepto)|Obtiene un concepto del recibo con el código especificado, si no se encuentra devuelve null|
+|double|ConceptoValor|(string Concepto)|Devuelve el valor del concepto especificado, si no se encuentra devuelve 0|
+|double|ConceptoCantidad|(string Concepto)|Devuelve la cantidad del concepto especificado, si no se encuentra devuelve 0|
+|double|ConceptoValor|(LegajoEmpresaDDO.EMBARGO_DDO embargo)|Devuelve el valor del concepto asociado al embargo especificado, si no se encuentra devuelve 0|
+|double|ConceptoCantidad|(LegajoEmpresaDDO.EMBARGO_DDO embargo)|Devuelve la cantidad del concepto asociada al embargo especificado, si no se encuentra devuelve 0|
+|ArrayList|ObtenerEmbargos|(string tipoEmbargo)|Obtiene un arreglo con todos los embargos del tipo especifico cuyo estado sea "A" o "I"|foreach(LegajoEmpresaDDO.EMBARGO_DDO embargo in Adic.ObtenerEmbargos("CA"))|
+|LegajoEmpresaDDO.EMBARGO_DDO|ObtenerEmbargoComercial|()|Obtiene el primer embargo de tipo "OC"|LegajoEmpresaDDO.EMBARGO_DDO embargo = Adic.ObtenerEmbargoComercial();|
+| |DescontarEmbargo|(EMBARGO_DDO embargo, double valor)|Descuenta el embargo y la cantidad especifica en el recibo|
+**Ganancias 4ta categoría**
+^Retorna^Nombre^Parámetros^Descripcion^Ejemplo de uso^
+|double|ImporteIDIG|(int anio, int mes, string item_ig)|devuelve la suma del item ig para el año, mes especificado|tope = Adic.ImporteIDIG(a, m, "5");|
+|ITEM_DDO|GetItemIG|(string codigo)|Devuelve un item de IG con el codigo especificado|
+||AddItemIG|(string codigo, double valor, double cantidad)|Agrega un item de IG con el codigo, valor y cantidad al recibo|
+|double|AcumDeducIG|(string codigo, DateTime fechaDesde, DateTime fechaHasta)|Acumula la deducción de IG especifica en el rango de fechas|
+|double|AcumDeducIG|(string codigo, int anno, int mes)|Acumula la deducción de IG especifica en el año y mes|
+|double|DeduccionIG|(string codigo, int anio, int mes)|Suma las deducciones de un código especifico para el año y mes indicado|ap_igacumulaSerDomeTotal = Adic.DeduccionIG("4", a, m);|
+|int|MesesDeduccionIG|(string codigo, int anio, int mes)|Obtiene los meses de deducción de una deducción en especifico para un año y mes|
+|IMPUESTO_DDO|GetIG|(double monto, int anio, int mes)|Obtiene el impuesto a las ganancias cuyo monto desde y hasta este dentro del monto especificado, para un año y mes| NucleusRH.Base.Liquidacion.CabeceraDeCodificadoraDDO.IMPUESTO_DDO ig; ig = Adic.GetIG(ax_igtig, a, m); importe = ig.Cuotas; ax_igCuota = importe; ax_igImporteDesde = ig.TotalImporteDesde; ax_igRango = ig.Rango;|
+  
+**Organigrama**
+^Retorna^Nombre^Parámetros^Descripcion^
+|bool|IncluidoEnNodo|(string inEstructura)|Devuelve true o false si el legajo esta incluido en la estructura del codigo indicado|
+|bool|IncluidoEnRama|(string inEstructura)|Devuelve true o false si el legajo esta incluido en la rama de la estructura del codigo indicado|
+|string|ObtenerNodo|()|Obtiene el codigo de la unidad organizativa en la cual se encuentra el legajo. Devuelve vacio si no la encuentra|
+  
+**Ubicacion**
+^Retorna^Nombre^Parámetros^Descripcion^
+|EmpresasDDO.UBICACION_DDO |ObtenerUbicacion|(string codUbicacion)|Obtiene la ubicación del codigo especificado|
+|EmpresasDDO.UBICACION_DDO |ObtenerUbicacion|()|Obtiene la ubicación del legajo|
+  
+**Obra Social**
+^Retorna^Nombre^Parámetros^Descripcion^Ejemplo de uso^
+|CabeceraDeCodificadoraDDO.PLAN_OS_DDO|ObtenerPlanOS|(string codOS, string codPlan)|Obtiene el plan de obra social a partir del codigo de obra social y el codigo del plan|
+|CabeceraDeCodificadoraDDO.PLAN_OS_DDO|ObtenerPlanOS|()|Obtiene el plan de obra social del legajo|CabeceraDeCodificadoraDDO.PLAN_OS_DDO PLAN = Adic.ObtenerPlanOS() if (PLAN == null) return;ax_cuota = PLAN.Cuota;ax_fliar = PLAN.AdicFam2;ax_adic1 = PLAN.Adicional1;ax_adic2 = PLAN.Adicional2;ax_primhijo = PLAN.AdicFam1|
+|bool|AfiliadoSindicato| |Obtiene true o false si el legajo esta afiliado al sindicato|ax_afiliado = false; if (Adic.AfiliadoSindicato) ax_afiliado = true;|
+  
+**Otros Empleadores (Adic.OtrosEmp)**
+^Retorna^Nombre^Parámetros^Descripcion^Ejemplo de uso^
+|double|Haberes|(int anio, int mes)|Devuelve el valor de haberes para un año y mes especifico|ap_igplurihaberes = Adic.OtrosEmp.Haberes(ax_aniotablasig, ax_mestablasig)|
+|double|ObraSocial|(int anio, int mes)|Devuelve el valor de obra social para un año y mes especifico|
+|double|SegSocial|(int anio, int mes)|Devuelve el valor de seguro social para un año y mes especifico|
+|double|Sindicato|(int anio, int mes)|Devuelve el valor de sindicato para un año y mes especifico|
+|double|RetencionesIG|(int anio, int mes)|Devuelve el valor de retenciones para un año y mes especifico|
+|double|ExeNoAlc|(int anio, int mes)|Devuelve el valor de Excepciones no alcanzadas para un año y mes especifico|
+|double|Sac|(int anio, int mes)|Devuelve el valor de sac para un año y mes especifico|
+|double|HorasExtGr|(int anio, int mes)|Devuelve el valor de horas extras gravadas para un año y mes especifico|
+|double|HorasExtEx|(int anio, int mes)|Devuelve el valor de horas extras exentas para un año y mes especifico|
+|double|MatDid|(int anio, int mes)|Devuelve el valor de material didactico para un año y mes especifico|
+  
+**Consumos**
+^Retorna^Nombre^Parámetros^Descripcion^Ejemplo de uso^
+|CONSUMO_DDO|ObtenerConsumo|()|Obtiene el primer consumo en estado abierto del legajo|
+|CONSUMO_DDO[]|ObtenerConsumos|()|Obtiene un arreglo de todos los consumos en estado abierto del legajo|LegajoEmpresaDDO.CONSUMO_DDO[] consumos = Adic.ObtenerConsumos("00001"); foreach(LegajoEmpresaDDO.CONSUMO_DDO c in consumos){monto_consumos += c.Importe;cantConsumo = cantConsumo + 1;Adic.GuardarConsumo( c );}|
+| |GuardarConsumo|(CONSUMO_DDO consumo)|Guarda el consumo en el recibo|
+|CONSUMO_DDO|ObtenerConsumo|(string tipoConsumo)|Obtiene el primer consumo abierto del tipo de consumo indicado|
+|CONSUMO_DDO[]|ObtenerConsumos|(string tipoConsumo)|Obtiene un arreglo de todos los consumos en estado abierto del tipo indicado|
+|double|ObtenerTotalConsumos|(string tipoConsumo)|Obtiene el total de los consumos para un tipo de consumo|
+  
+
+

@@ -1,0 +1,14 @@
+# Legajos por Conceptos
+
+En este informe se muestra por cada concepto calculado en un determinado procesamiento de horas o rango de fechas, todos los legajos que aplicaron en dicho concepto con el correspondiente valor.
+
+Para obtener este informe, se deben seguir los siguientes pasos:
+
+  - Acceder al módulo ![image](../../../Nomad/Imagenes/tiempos.gif), en la  sección Reportes ![image](../../../Nomad/Imagenes/reportes.gif), entrar a la opción 206-Legajos por Conceptos.
+  - En la pantalla siguiente, se selecciona el rango de fechas para el cual se necesita obtener la información.
+  - Presionar el botón Aceptar para visualizar el listado.
+
+![image](Imagenes/InformeLegajosConceptos.gif)
+
+
+

@@ -1,0 +1,1 @@
+- Acceder al módulo ![image](../../../Nomad/Imagenes/vacaciones.gif), en la  sección Reportes ![image](../../../Nomad/Imagenes/reportes.gif).
