@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beta Asistente Nucleus</title>
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --panel: #fffdf8;
+      --ink: #1f2a2d;
+      --muted: #5f6a6d;
+      --line: #d8d0c2;
+      --accent: #0d6b66;
+      --accent-soft: #dff2ef;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, #efe6d6 0, transparent 35%),
+        linear-gradient(160deg, #f8f3eb 0%, var(--bg) 55%, #ece4d8 100%);
+    }
+    .wrap {
+      width: min(1080px, calc(100% - 32px));
+      margin: 32px auto;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+    }
+    .panel {
+      background: color-mix(in srgb, var(--panel) 92%, white 8%);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 14px 40px rgba(58, 53, 43, 0.08);
+    }
+    .side, .chat { padding: 22px; }
+    h1, h2 { margin: 0 0 12px; font-weight: 600; }
+    h1 { font-size: 30px; }
+    h2 { font-size: 18px; }
+    p, label, li { color: var(--muted); line-height: 1.5; }
+    .beta-badge {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    input, textarea {
+      width: 100%;
+      margin-top: 6px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font: inherit;
+      color: var(--ink);
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: var(--accent);
+      color: white;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; cursor: wait; }
+    .note {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      background: #faf7f0;
+      border: 1px dashed var(--line);
+      font-size: 14px;
+    }
+    .answer {
+      min-height: 380px;
+      white-space: pre-wrap;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    .meta {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 10px;
+    }
+    .source {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #faf7f2;
+      border: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .status { min-height: 24px; color: var(--accent); font-size: 14px; }
+    @media (max-width: 860px) {
+      .wrap { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="panel side">
+      <span class="beta-badge">Beta 1</span>
+      <h1>Asistente Nucleus</h1>
+      <p>Prototipo conversacional para validar respuestas de ayuda sobre la base documental actual.</p>
+
+      <label for="question">Pregunta</label>
+      <textarea id="question" placeholder="Ejemplo: como cerrar una liquidacion en 24.04b?"></textarea>
+
+      <label for="version">Version</label>
+      <input id="version" placeholder="Ejemplo: 24.04b">
+
+      <label for="module">Modulo</label>
+      <input id="module" placeholder="Ejemplo: NucleusRH/Base/Liquidacion">
+
+      <button id="send">Consultar</button>
+      <div class="status" id="status"></div>
+
+      <div class="note">
+        Esta beta usa el corpus local de `docs/`, busca chunks relevantes y responde citando las fuentes recuperadas.
+      </div>
+    </section>
+
+    <section class="panel chat">
+      <h2>Respuesta</h2>
+      <div class="answer" id="answer">Todavia no hay respuesta.</div>
+      <div class="meta" id="sources"></div>
+    </section>
+  </div>
+
+  <script>
+    const sendButton = document.getElementById('send');
+    const statusEl = document.getElementById('status');
+    const answerEl = document.getElementById('answer');
+    const sourcesEl = document.getElementById('sources');
+
+    function renderSources(sources) {
+      sourcesEl.innerHTML = '';
+      if (!sources || !sources.length) {
+        return;
+      }
+      const title = document.createElement('h2');
+      title.textContent = 'Fuentes usadas';
+      sourcesEl.appendChild(title);
+      sources.forEach((source) => {
+        const item = document.createElement('div');
+        item.className = 'source';
+        item.textContent = `${source.path} | ${source.version} | ${source.module}`;
+        sourcesEl.appendChild(item);
+      });
+    }
+
+    async function sendQuestion() {
+      const question = document.getElementById('question').value.trim();
+      const version = document.getElementById('version').value.trim();
+      const module = document.getElementById('module').value.trim();
+
+      if (question.length < 5) {
+        statusEl.textContent = 'Escribe una pregunta un poco mas larga.';
+        return;
+      }
+
+      sendButton.disabled = true;
+      statusEl.textContent = 'Consultando...';
+      answerEl.textContent = 'Buscando contexto y generando respuesta...';
+      sourcesEl.innerHTML = '';
+
+      try {
+        const response = await fetch('/rag/query', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question, version, module, topK: 5 })
+        });
+        const payload = await response.json();
+        if (!response.ok) {
+          throw new Error(payload.error || 'Error inesperado');
+        }
+        answerEl.textContent = payload.answer || 'Sin respuesta.';
+        renderSources(payload.sources || []);
+        statusEl.textContent = payload.warnings && payload.warnings.length
+          ? `Respuesta con advertencias: ${payload.warnings.join(', ')}`
+          : 'Consulta resuelta.';
+      } catch (error) {
+        answerEl.textContent = 'No fue posible obtener una respuesta.';
+        statusEl.textContent = error.message;
+      } finally {
+        sendButton.disabled = false;
+      }
+    }
+
+    sendButton.addEventListener('click', sendQuestion);
+  </script>
+</body>
+</html>
