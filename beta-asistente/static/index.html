@@ -90,6 +90,54 @@
       line-height: 1.6;
       font-size: 16px;
     }
+    .conversation {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+      margin-bottom: 14px;
+      max-height: 260px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+    .message {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: #fff;
+      white-space: pre-wrap;
+    }
+    .message.user {
+      background: #eef8f6;
+      border-color: #cfe9e4;
+    }
+    .message.assistant {
+      background: #faf7f0;
+    }
+    .message .label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .options {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight: 500;
+    }
+    .option-btn:hover { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(13,107,102,.08); }
     .meta {
       margin-top: 18px;
       padding-top: 18px;
@@ -126,7 +174,7 @@
       <label for="module">Modulo</label>
       <input id="module" placeholder="Ejemplo: NucleusRH/Base/Liquidacion">
 
-      <button id="send">Consultar</button>
+      <button id="send" type="button">Consultar</button>
       <div class="status" id="status"></div>
 
       <div class="note">
@@ -136,7 +184,9 @@
 
     <section class="panel chat">
       <h2>Respuesta</h2>
+      <div class="conversation" id="conversation"></div>
       <div class="answer" id="answer">Todavia no hay respuesta.</div>
+      <div class="options" id="options"></div>
       <div class="meta" id="sources"></div>
     </section>
   </div>
@@ -146,6 +196,119 @@
     const statusEl = document.getElementById('status');
     const answerEl = document.getElementById('answer');
     const sourcesEl = document.getElementById('sources');
+    const conversationEl = document.getElementById('conversation');
+    const optionsEl = document.getElementById('options');
+
+    const STORAGE_KEY = 'nucleus-beta-state';
+    let conversation = [];
+    let pendingChoices = [];
+
+    function loadState() {
+      try {
+        const raw = sessionStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        conversation = Array.isArray(parsed.conversation) ? parsed.conversation : [];
+        pendingChoices = Array.isArray(parsed.pendingChoices) ? parsed.pendingChoices : [];
+      } catch (_) {
+        conversation = [];
+        pendingChoices = [];
+      }
+    }
+
+    function saveState() {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ conversation, pendingChoices }));
+    }
+
+    function normalize(text) {
+      return String(text || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function getPendingChoices() {
+      return Array.isArray(pendingChoices) ? pendingChoices : [];
+    }
+
+    function parseAmbiguousOptions(payload) {
+      const lines = String(payload.answer || '').split(/\r?\n/).map(line => line.trim());
+      const numbered = lines.filter(line => /^\d+\./.test(line));
+      const sources = payload.sources || [];
+      return numbered.map((line, index) => {
+        const label = line.replace(/^\d+\.\s*/, '').replace(/\s*\([^)]*\)\s*$/, '').trim();
+        const source = sources[index] || {};
+        const detailParts = [source.module, source.version].filter(Boolean);
+        return {
+          label: label || line,
+          detail: detailParts.join(' '),
+          query: label || line,
+          source: source.path || '',
+          module: source.module || '',
+          version: source.version || '',
+        };
+      });
+    }
+
+    function resolvePendingChoice(input) {
+      const choices = getPendingChoices();
+      if (!choices.length) return null;
+      const text = normalize(input);
+      if (/^\d+$/.test(text)) {
+        const index = parseInt(text, 10) - 1;
+        if (index >= 0 && index < choices.length) return choices[index];
+      }
+      return choices.find(choice => normalize(choice.label) === text || normalize(choice.query) === text) || null;
+    }
+
+    function renderConversation() {
+      conversationEl.innerHTML = '';
+      if (!conversation.length) {
+        conversationEl.innerHTML = '<div class="message assistant"><span class="label">Asistente</span>Escribe una consulta para comenzar.</div>';
+        return;
+      }
+      conversation.forEach((entry) => {
+        const box = document.createElement('div');
+        box.className = `message ${entry.role}`;
+        const label = document.createElement('span');
+        label.className = 'label';
+        label.textContent = entry.role === 'user' ? 'Usuario' : 'Asistente';
+        const body = document.createElement('div');
+        body.textContent = entry.content;
+        box.appendChild(label);
+        box.appendChild(body);
+        conversationEl.appendChild(box);
+      });
+      conversationEl.scrollTop = conversationEl.scrollHeight;
+    }
+
+    function renderOptions() {
+      optionsEl.innerHTML = '';
+      const choices = getPendingChoices();
+      if (!choices.length) return;
+      const title = document.createElement('div');
+      title.className = 'note';
+      title.textContent = 'Elegí una opción para continuar la repregunta:';
+      optionsEl.appendChild(title);
+      choices.forEach((choice, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+        btn.textContent = `${index + 1}. ${choice.label}${choice.detail ? ` — ${choice.detail}` : ''}`;
+        btn.addEventListener('click', () => sendQuestion(choice.query));
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function setPendingChoices(choices) {
+      pendingChoices = choices || [];
+      saveState();
+      renderOptions();
+    }
+
+    function pushMessage(role, content) {
+      conversation.push({ role, content });
+      conversation = conversation.slice(-20);
+      saveState();
+      renderConversation();
+    }
 
     function renderSources(sources) {
       sourcesEl.innerHTML = '';
@@ -163,13 +326,25 @@
       });
     }
 
-    async function sendQuestion() {
-      const question = document.getElementById('question').value.trim();
+    async function sendQuestion(forcedQuestion) {
+      const questionInput = document.getElementById('question');
+      const forcedChoice = forcedQuestion && typeof forcedQuestion === 'object' && 'query' in forcedQuestion && 'source' in forcedQuestion
+        ? forcedQuestion
+        : null;
+      const rawQuestion = typeof forcedQuestion === 'string' ? forcedQuestion.trim() : (forcedChoice ? forcedChoice.query : questionInput.value.trim());
       const version = document.getElementById('version').value.trim();
       const module = document.getElementById('module').value.trim();
+      const choices = getPendingChoices();
 
-      if (question.length < 5) {
+      const resolvedPending = forcedChoice || (choices.length ? resolvePendingChoice(rawQuestion) : null);
+      const finalQuestion = resolvedPending ? resolvedPending.query : rawQuestion;
+
+      if (!choices.length && finalQuestion.length < 5) {
         statusEl.textContent = 'Escribe una pregunta un poco mas larga.';
+        return;
+      }
+      if (choices.length && !resolvedPending && finalQuestion.length < 5) {
+        statusEl.textContent = 'Elegí una opción con 1, 2, 3 o escribí el texto exacto.';
         return;
       }
 
@@ -177,20 +352,42 @@
       statusEl.textContent = 'Consultando...';
       answerEl.textContent = 'Buscando contexto y generando respuesta...';
       sourcesEl.innerHTML = '';
+      optionsEl.innerHTML = '';
+
+      pushMessage('user', rawQuestion);
 
       try {
         const response = await fetch('/rag/query', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ question, version, module, topK: 5 })
+          body: JSON.stringify({
+            question: finalQuestion,
+            version: resolvedPending?.version || version,
+            module: resolvedPending?.module || module,
+            selectedChoice: resolvedPending ? {
+              source: resolvedPending.source || '',
+              module: resolvedPending.module || '',
+              version: resolvedPending.version || '',
+              query: resolvedPending.query || '',
+              label: resolvedPending.label || '',
+            } : null,
+            topK: 12,
+          })
         });
         const payload = await response.json();
         if (!response.ok) {
           throw new Error(payload.error || 'Error inesperado');
         }
+        pushMessage('assistant', payload.answer || 'Sin respuesta.');
         answerEl.textContent = payload.answer || 'Sin respuesta.';
         renderSources(payload.sources || []);
-        statusEl.textContent = payload.warnings && payload.warnings.length
+        if (payload.warnings?.includes('consulta_ambigua')) {
+          setPendingChoices(parseAmbiguousOptions(payload));
+        } else {
+          setPendingChoices([]);
+          questionInput.value = '';
+        }
+        statusEl.textContent = payload.warnings?.length
           ? `Respuesta con advertencias: ${payload.warnings.join(', ')}`
           : 'Consulta resuelta.';
       } catch (error) {
@@ -200,6 +397,10 @@
         sendButton.disabled = false;
       }
     }
+
+    loadState();
+    renderConversation();
+    renderOptions();
 
     sendButton.addEventListener('click', sendQuestion);
   </script>
