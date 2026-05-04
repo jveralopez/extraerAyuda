@@ -11,8 +11,9 @@ class QueryRequest(BaseModel):
     question: str = Field(min_length=5)
     version: str | None = None
     module: str | None = None
+    selectedChoice: dict[str, str] | None = None
     history: list[ChatMessage] = Field(default_factory=list)
-    topK: int = Field(default=5, ge=1, le=10)
+    topK: int = Field(default=12, ge=1, le=20)
 
 
 class SourceItem(BaseModel):
