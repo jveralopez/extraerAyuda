@@ -24,7 +24,7 @@ class OllamaLLM:
         )
 
         try:
-            with urllib.request.urlopen(request, timeout=120) as response:
+            with urllib.request.urlopen(request, timeout=300) as response:
                 data = json.loads(response.read().decode("utf-8"))
                 return data["message"]["content"]
         except urllib.error.HTTPError as exc:

@@ -8,6 +8,7 @@
    - Presentar los pasos numerados y concisos (una accion por item).
    - Incluir rutas de menu en negrita siguiendo el patron `Modulo > Seccion > Opcion`.
    - Si el paso depende de un prerequisito, anadirlo como subfrase (`Requiere: ...`).
+   - Si el contexto ya trae una seccion `Pasos`, reutilizar esos pasos en la respuesta en lugar de decir que falta informacion.
 
 3. **Validaciones / resultados**
    - Listar checks criticos (ej. "Verifica Comprobar cambios" / "El reporte debe mostrar estado APROBADO").

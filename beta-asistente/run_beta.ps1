@@ -2,4 +2,5 @@ param(
     [string]$Python = "python"
 )
 
-& $Python "C:\trabajo\extraerAyuda\beta-asistente\server.py"
+$scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+& $Python (Join-Path $scriptDir "server.py")

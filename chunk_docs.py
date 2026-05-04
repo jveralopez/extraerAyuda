@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import List, Dict
 
 DOC_ROOT = Path(r"C:\trabajo\extraerAyuda\docs")
-OUTPUT_PATH = Path(r"C:\trabajo\extraerAyuda\docs\chunks.jsonl")
+OUTPUT_PATH = Path(r"C:\proyectos\extraerAyuda\docs\chunks.jsonl")
 CHUNK_SIZE = 900  # approx chars
 CHUNK_OVERLAP = 150
 
