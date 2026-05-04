@@ -1,4 +1,4 @@
-# Indicadores
+﻿# Indicadores
 
 Este módulo, permite, a través de la información que brindan los indicadores, analizar diferentes aspectos de la evolución del sector, presentar información de manera intuitiva, ordenada y agrupada, y comparar datos en diferentes intervalos de tiempos.
 
@@ -31,5 +31,4 @@ No existen definiciones de Interfaces en la Ayuda en Línea para el módulo Conf
   *[Porcentaje de empleados entre dos Categorías](wiki:NucleusRH.Base.INDI_Personal.InformePorcentaje2Categorias)
   *[Porcentaje de empleados según Nivel de Estudio](wiki:NucleusRH.Base.INDI_Personal.InformePorcentajeNivelEstudio)
 
-## ¿Cómo Hacerlo?
-No existe ningún documento "paso a paso" definido en la Ayuda en Línea para el módulo Indicadores.
+  *[¿Cómo gestionar y usar Indicadores?](wiki:NucleusRH.Base.INDI_Personal.DocPaP_Indicadores)

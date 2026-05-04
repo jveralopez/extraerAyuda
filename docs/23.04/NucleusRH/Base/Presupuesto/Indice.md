@@ -1,4 +1,4 @@
-# Presupuesto
+﻿# Presupuesto
 El módulo de presupuesto facilita a la organización el cálculo de costos salariales para un período determinado de tiempo y su proyección a futuro.
 
 Su operatoria permite establecer fácilmente los períodos, nóminas a considerar y acciones a aplicar para distintos escenarios planteados, los que luego son confrontados entre sí o con el presupuesto base de la organización.
@@ -68,8 +68,8 @@ No existen definiciones de interfaces en la Ayuda en Línea del módulo Presupue
 
 ## Reportes
   *[Reporte por Estructura](wiki:NucleusRH.Base.Presupuesto.Reporteestructura)  
-## ¿Cómo Hacerlo?
-No existe ningún documento "Paso a paso" definido en la Ayuda en Línea del móculo Presupuesto.
+  *[¿Cómo administrar un presupuesto?](wiki:NucleusRH.Base.Presupuesto.DocPaP_Presupuesto)
+
 
 
 

@@ -1,133 +1,31 @@
-# ¿Cómo ingresar un nuevo empleado al sistema?
+﻿# ¿Cómo ingresar un nuevo empleado al sistema?
 
-Cuando tenemos el alta de un empleado nuevo, para cargarlo al sistema tenemos que tener en cuenta los siguientes pasos.
+También puede encontrarse como: **alta de legajo**, **dar de alta un legajo**, **nuevo empleado** o **ingreso de persona y legajo**.
 
+Cuando tenemos el alta de un empleado nuevo, conviene completar el alta en este orden:
 
-### Ingreso Persona
+## 1) Ingreso de la persona
 
-Módulo Personal / Procesos para Personal / Personas
+- Ir a **Personal > Procesos para Personal > Personas**.
+- Seleccionar **Agregar**.
+- Completar los datos obligatorios de la persona.
+- Guardar.
 
-![image](Imagenes/Alta empleado 1.JPG)
+## 2) Ingreso del legajo
 
-Agregar
+- Ir a **Personal > Procesos para Personal > Legajos por Empresa**.
+- Seleccionar **Agregar**.
+- Completar los datos del encabezado y del legajo.
+- Guardar.
 
-![image](Imagenes/Alta empleado 2.JPG)
+## 3) Ingreso de forma de pago
 
-Completar los campos del encabezado, los cuales son obligatorios:  
-  -Código Personal  
-  -Apellido y Nombre
+- Ir a **Liquidación > Operaciones Principales en Liquidación > Legajos de Liquidación**.
+- Seleccionar el empleado.
+- Completar la forma de pago y demás datos requeridos.
+- Guardar.
 
-Dentro de cada pestaña completar los datos de la persona.
+## Relacionado
 
-![image](Imagenes/Alta empleado 3.JPG)
-
-Los siguientes campos son requeridos:
-
-**Datos Personales:**  
-  -Apellido
-  -Nombres
-  -Tipo Documento
-  -Número Documento
-  -CUIL (Sin guiones)
-  -Sexo
-
-**Datos Referenciales:**  
-  -Fecha Nacimiento
-  -País  Provincia  Localidad Nacimiento
-  -Nacionalidad
-  -Estado Civil
-  -País  Provincia  Localidad Residencia
-
-**Datos Adicionales:**  
-  -AFJP: 00  Sistema de Reparto (Siempre corresponde esta opción)
-  -Jubilado (Indicar con un check si la persona es jubilada, de lo contrario dejar en blanco)
-
-Guardar
-
-
-
-### Ingreso Legajo
-Módulo Personal / Procesos para Personal / Legajos por Empresa
-
-![image](Imagenes/Alta empleado 4.JPG)
-
-Nos lleva a una página de filtro > Agregar 
-
-Completar los datos del encabezado (obligatorios):
-  -Empresa
-  -Persona
-
-Dentro de cada pestaña completar los datos de la persona.
-
-![image](Imagenes/Alta empleado 5.JPG)
-
-Los siguientes campos son requeridos:
-
-**Datos Principales:**  
-  -Número Legajo
-  -Tipo Personal (mensualizado, jornalizado, etc.)
-  -Fecha Ingreso
-
-**Datos Relación Laboral:**  
-  -Ubicación
-  -ART
-  -Convenio  Categoría
-  -Calendario
-  -Forma de Pago
-  -Remuneración
-  -Modalidad
-
-**Datos Afiliación:**  
-  -Obra Social
-  -Sindicato
-
-**Datos Posición:**  
-  -Centro Costo
-
-**Datos Personales:**  
-  -Tipo Documento
-  -Número Documento
-  -Sexo
-  -Fecha Nacimiento
-  -Nacionalidad
-  -Estado Civil
-  -Nro CUIL (con guiones)
-  -País  Provincia  Localidad Residencia
-
-Guardar
-
-### Ingreso Forma de Pago
-
-Módulo Liquidación / Operaciones Principales en Liquidación / Legajos de Liquidación
-
-![image](Imagenes/Alta empleado 6.JPG)
-
-Nos lleva a una página de filtro > Seleccionar el empleado correspondiente >  Filtrar 
-
-Trae por defecto los siguientes datos:
-  -Empresa
-  -Número Legajo
-  -Personal
-
-Dentro de cada pestaña completar los datos de la persona.
-
-![image](Imagenes/Alta empleado 7.JPG)
-
-Los siguientes campos son requeridos:
-
-**Datos Principales:**  
-  -Forma de Pago (De ser por caja de ahorro, se debe completar además lo siguiente: Banco  Sucursal / Número de Cuenta / Número de CBU)
-  -Tipo Personal
-  -Convenio  Categoría
-
-**Datos Personales:**  
-  -Tipo Documento
-  -Número Documento
-  -Sexo
-  -Fecha Nacimiento
-  -Nacionalidad
-  -Estado Civil
-  -Nro CUIL (sin guiones)
-  -País  Provincia  Localidad Residencia
-
-Guardar
+- `¿Cómo dar de alta un Legajo?`
+- `¿Cómo activar a un Legajo que se egreso por error?`

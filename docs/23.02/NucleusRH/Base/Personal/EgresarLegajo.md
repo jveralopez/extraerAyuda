@@ -1,12 +1,19 @@
-# ¿Cómo egresar un legajo?
+﻿# ¿Cómo egresar un Legajo?
 
-Para egresar un legajo, debe seguir los pasos siguientes:
+También puede encontrarse como: **baja de legajo** o **dar de baja un legajo**.
 
-  - Acceder al módulo ![image](../../../Nomad/Imagenes/personal.gif), en la  sección Operaciones Principales ![image](../../../Nomad/Imagenes/operacionesPrincipales.gif), entrar a la opción Legajos por Empresa.
-  - Dentro del formulario Selección de Personal, indicar la empresa y mediante la carga de algún filtro para indicar el legajo (Apellido y Nombre, Numero de Documento, Legajos), presionar el botón Cargar![image](../../../Nomad/Imagenes/btnCargar.gif).
-  - Dentro de la lista de Legajos Filtrados, seleccione el legajo a egresar y presione el botón Filtrar ![image](../../../Nomad/Imagenes/btnFiltrar2.gif).
-  - Para indicar el legajo como egresado, presione el botón Egreso ![image](../../../Nomad/Imagenes/btnEgreso.gif).
+## Cuándo usarlo
 
-Para agregar el legajo en otra empresa, ir a [Dar de alta el Legajo](wiki:NucleusRH.Base.Personal.Legajo)
+Este procedimiento se usa para dejar un legajo en estado egresado.
 
+## Pasos
 
+1. Ir a **Personal > Operaciones principales > Legajos por empresa**.
+2. Filtrar el legajo mediante empresa y alguno de los datos disponibles.
+3. Seleccionar el legajo a egresar.
+4. Presionar **Egreso**.
+
+## Relacionado
+
+- `¿Cómo dar de alta un Legajo?`
+- `¿Cómo reingresar un Legajo?`

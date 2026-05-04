@@ -1,4 +1,4 @@
-# Selección de Postulantes
+﻿# Selección de Postulantes
 
 El Módulo de Selección de Postulantes contempla las funciones necesarias para la correcta administración de Curriculums Vitae, Avisos, Postulaciones por Aviso, Reclutamientos y la definitiva Firma del contrato, junto con su respectiva carga de resultados. 
 
@@ -45,5 +45,4 @@ No existen definiciones de interfaces en la Ayuda en Línea del módulo Selecci�
   *[Ficha del Reclutado](wiki:NucleusRH.Base.SeleccionDePostulantes.InformeFichaReclutado)
   *[Listado de Contratados](wiki:NucleusRH.Base.SeleccionDePostulantes.InformeListadoContratados)
 
-## ¿Como Hacerlo?
-No existe ningún documento "Paso a paso" en la Ayuda en Línea del módulo Selección de Postulantes.
+  *[¿Cómo dar de alta un CV, crear un aviso y firmar un contrato?](wiki:NucleusRH.Base.SeleccionDePostulantes.DocPaP_CV_Aviso_Contrato)

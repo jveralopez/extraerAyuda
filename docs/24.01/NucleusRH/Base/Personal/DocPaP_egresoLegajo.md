@@ -1,22 +1,19 @@
-## ¿Cómo egresar un Legajo?
-  
-**Módulo:** Personal  
-**Operaciones principales en Personal - Sección Legajos**  
-**Legajos por Empresa**   
+﻿# ¿Cómo egresar un Legajo?
 
-Ingresamos a la sección Operaciones Principales del módulo Personal y luego en Legajos por empresa.
+También puede encontrarse como: **baja de legajo** o **dar de baja un legajo**.
 
-{{ wiki:.Imagenes/frmLegajoPorEmpresa.GIF?700 }}
+## Cuándo usarlo
 
-Una vez aquí, filtramos los legajos a los cuales se pretende egresar, mediante la funcionalidad ya explicada en la pantalla de filtro.
+Este procedimiento se usa para dejar un legajo en estado egresado.
 
-{{ wiki:Imagenes/frmEgresoLegajo.GIF?700 }}
+## Pasos
 
-Una vez filtrado el legajo se debe seleccionar la opción Egreso. Al ejecutar esta acción, se solicitará que complete las siguientes propiedades:  
-- Fecha Egreso (obligatoria)  
-- Motivo Egreso (obligatorio)  
-- Observaciones (opcional)  
+1. Ir a **Personal > Operaciones principales > Legajos por empresa**.
+2. Filtrar el legajo mediante empresa y alguno de los datos disponibles.
+3. Seleccionar el legajo a egresar.
+4. Presionar **Egreso**.
 
-{{ wiki:Imagenes/frmDefinirDatosEgreso.GIF?700 }}
+## Relacionado
 
-Si se filtró más de un legajo en la pantalla de filtro, se deben utilizar las flechas de navegación de registros para pasar al siguiente legajo. En caso de que desee egresar a otro legajo, repetir el proceso explicado en el presente documento. 
+- `¿Cómo dar de alta un Legajo?`
+- `¿Cómo reingresar un Legajo?`

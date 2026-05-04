@@ -1,4 +1,4 @@
-# Capacitación y Desarrollo
+﻿# Capacitación y Desarrollo
 
 Este módulo, tiene por objetivo la administración de cursos, reservas, invitaciones, dictados, inscripciones y registración de asistencias, así como la generación de planes de capacitación por área y período, el ingreso de evaluaciones ya sea de empleados o cursos, la actualización del historial de capacitación del empleado y la administración y reserva de los recursos destinados a los distintos eventos. Incluye el registro y gestión de costos, materiales, etc.
 
@@ -40,6 +40,6 @@ No existen definiciones de Interfaces en la Ayuda en Línea para el módulo Capa
   *[Listado Integral de Capacitación](wiki:NucleusRH.Base.Capacitacion.InformeIntegralCapacitacion)
   *[Plan de Capacitación por Período](wiki:NucleusRH.Base.Capacitacion.InformePlanCapPeriodo)
 
-## ¿Cómo Hacerlo?
+  *[¿Cómo dar de alta un curso, dictado e inscripción?](wiki:NucleusRH.Base.Capacitacion.DocPaP_CursosDictados)
   *[¿Cómo inscribir a un tercero en un dictado?](wiki:NucleusRH.Base.Capacitacion.Inscribirterceros)
   *[¿Cómo agregar clases a los dictados?](wiki:NucleusRH.Base.Capacitacion.Clasedictado)

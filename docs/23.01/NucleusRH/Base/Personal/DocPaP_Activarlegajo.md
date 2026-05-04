@@ -1,25 +1,32 @@
-## ¿Cómo activar a un Legajo que se egreso por error?
-  
-**Módulo:** Personal  
-**Operaciones principales en personal**  
-**Legajos por empresa**     
+﻿# ¿Cómo activar a un Legajo que se egreso por error?
 
-Ingresamos a la sección Operaciones Principales del módulo Personal y luego en Legajos por empresa.
+También puede encontrarse como: **reingreso de legajo** o **volver a activar un legajo**.
 
- ![image](Imagenes/frmLegajosPorEmpresa.PNG)
+## Cuándo usarlo
 
-Una vez que accedemos, ingresamos la empresa,  filtramos el legajo tal como se detalla en la pantalla de filtro de legajos. Seleccionamos la opción Modificar y nos dirigimos a cada una de las Trayectorias. En aquellas que tengan cargada información, es decir aquellas que tienen Fecha Ingreso y Fecha Fin, se debe seleccionar el registro borrarle la Fecha Fin, Volver y Guardar. 
+Este procedimiento se usa cuando un legajo fue egresado por error y debe volver a quedar activo.
 
- ![image](Imagenes/frmTrayectoriasLegajos.GIF)
+## Pasos
 
-En la Trayectoria Reingreso debes Eliminar el Registro y volver a cargarlo con la Fecha Ingreso que tenía o se desea. Una vez Modificadas todas las Trayectorias necesarias, se debe poner nuevamente Activo al legajo. para ello, en la solapa Datos Principales, en la opción Indicador Activo seleccionar la opción "A-Activo".   
-**__Luego, se debe corroborar que:__**  
-- En el último registro de cada Trayectoria no debe figurar la Fecha Egreso, pero si Fecha Ingreso, (siempre y cuando la Trayectoria tenga registro cargado).   
-- La Fecha de Ingreso sea correcta.  
-- La Fecha de Egreso no figure más.  
-- El Indicador Activo este A-Activo.
+1. Ir a **Personal > Operaciones principales > Legajos por empresa**.
+2. Filtrar el legajo.
+3. Seleccionar **Modificar**.
+4. Ir a las trayectorias del legajo.
+5. En las trayectorias que tengan **Fecha Ingreso** y **Fecha Fin**:
+   - borrar la **Fecha Fin**,
+   - volver y guardar.
+6. En la trayectoria **Reingreso**:
+   - eliminar el registro,
+   - volver a cargarlo con la fecha correcta.
+7. En **Datos principales**, dejar el **Indicador Activo** en **A-Activo**.
+8. Guardar.
 
- ![image](Imagenes/frmFechasVacias.GIF) 
+## Validaciones
 
-Una vez realizada estas validaciones, seleccionar la opción Guardar.
+- No debe quedar Fecha Egreso en las trayectorias afectadas.
+- El legajo debe quedar A-Activo.
 
+## Relacionado
+
+- `¿Cómo reingresar un Legajo?`
+- `¿Cómo cambiar la fecha de ingreso de un Legajo?`

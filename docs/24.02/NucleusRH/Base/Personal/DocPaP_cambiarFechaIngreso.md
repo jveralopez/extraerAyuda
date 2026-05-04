@@ -1,29 +1,32 @@
-## ¿Cómo cambiar la fecha de ingreso de un Legajo?
-  
-**Módulo:** Personal  
-**Operaciones principales en personal**  
-**Legajos por empresa**     
+﻿# ¿Cómo cambiar la fecha de ingreso de un Legajo?
 
-Ingresamos a la sección Operaciones Principales del módulo Personal y luego en Legajos por empresa. Una vez que accedemos, filtramos el legajo tal como se detalla en la pantalla de filtro de legajos.  
+También puede encontrarse como: **modificar fecha de ingreso**, **editar fecha de ingreso** o **recalcular trayectoria**.
 
-Luego, seleccionar la opción "Modificar", para poder editar los datos del legajo y acceder a cada una de las Trayectorias del legajo.
+## Cuándo usarlo
 
-![image](Imagenes/frmTrayectoriasLegajos.GIF)
+Este procedimiento se usa para corregir la fecha de ingreso registrada en un legajo.
 
-Para poder modificar la fecha de ingreso, se debe ingresar a cada una de las Trayectorias del legajo y a aquellas trayectorias que tengan cargada información, realizar los siguientes pasos:  
-- Comprobar que tienen definido el valor Fecha Ingreso  
-- Seleccionar el registro y poner el mismo en "Modo Registro"  
-- Modificar la Fecha Ingreso de dicho legajo en la trayectoria  
-- Volver y Guardar. 
+## Pasos
 
-**IMPORTANTE!** En la Trayectoria __Reingreso__, a diferencia de lo explicado en los pasos anteriores, se debe **Eliminar** el Registro y volver a cargarlo con la Fecha Ingreso que se desea.
+1. Ir a **Personal > Operaciones principales > Legajos por empresa**.
+2. Filtrar el legajo.
+3. Seleccionar **Modificar**.
+4. Abrir las trayectorias del legajo.
+5. En cada trayectoria con datos cargados:
+   - comprobar la **Fecha Ingreso**,
+   - cambiarla por la fecha correcta,
+   - volver y guardar.
+6. En la trayectoria **Reingreso**:
+   - eliminar el registro,
+   - volver a cargarlo con la fecha correcta.
+7. Guardar los cambios.
 
-Luego de realizar todas las modificaciones, se debe corroborar que:  
-- En cada una de las Trayectorias figure la Fecha Ingreso deseada (siempre y cuando la Trayectoria tenga registro cargado).   
-- La Fecha de Ingreso sea correcta.  
+## Validaciones
 
-Luego, seleccionar la opción **Guardar**.
+- La fecha de ingreso debe quedar correcta en todas las trayectorias afectadas.
+- En la trayectoria Reingreso, el registro debe quedar reconstruido con la fecha correcta.
 
-![image](Imagenes/frmModificarFechaIngreso.GIF)
+## Relacionado
 
-
+- `¿Cómo modificar o consultar un Legajo?`
+- `¿Cómo reingresar un Legajo?`

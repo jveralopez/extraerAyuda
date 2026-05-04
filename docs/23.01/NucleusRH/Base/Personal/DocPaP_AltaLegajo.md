@@ -1,19 +1,28 @@
-## ¿Cómo dar de alta un Legajo?
-  
-**Módulo:** Personal  
-**Operaciones principales en personal**  
-**Legajos por empresa**   
+﻿# ¿Cómo dar de alta un Legajo?
 
-Ingresamos a la sección Operaciones Principales del módulo Personal y luego en Legajos por empresa.
+También puede encontrarse como: **alta de legajo**, **alta de nuevo legajo**, **nuevo empleado** o **ingreso de empleado**.
 
-{{ wiki:Imagenes/frmLegajosPorEmpresa.PNG?700 }}
+## Cuándo usarlo
 
-Una vez que accedemos, seleccionamos la opción "Agregar".
+Este procedimiento se usa para crear la relación laboral de una persona con una empresa.
 
-{{ wiki:Imagenes/btnAgregarLegajo.GIF?700 }}
+## Pasos
 
-Para crear el legajo, se debe cargar la empresa a la cual pertenecerá el legajo y en Persona seleccionar mediante la lista guía, la persona que ingresará a trabajar a la empresa.  
+1. Ir a **Personal > Operaciones principales > Legajos por empresa**.
+2. Seleccionar **Agregar**.
+3. Cargar la **empresa** y elegir la **persona** desde la lista guía.
+4. Completar los datos del legajo.
+5. Guardar.
 
-{{ wiki:./Imagenes/frmPersonayEmpresa.GIF?700 }}
+## Datos mínimos a completar
 
-Luego de esto, se deben terminar de completar los datos del legajo. En este caso, si bien sólo alguno de ellos son obligatorios, es recomendable completar la mayor cantidad de información posible.
+- Empresa
+- Persona
+- Número de legajo
+- Tipo personal
+- Fecha de ingreso
+
+## Relacionado
+
+- `¿Cómo ingresar un nuevo empleado al sistema?`
+- `¿Cómo activar a un Legajo que se egreso por error?`

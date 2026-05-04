@@ -1,4 +1,4 @@
-# Administración de Vacaciones
+﻿# Administración de Vacaciones
 
 El objetivo principal del Módulo es facilitar la administración de vacaciones del personal de una empresa, contemplando todas las tareas necesarias para dicho fin.
 
@@ -49,7 +49,8 @@ No existen definiciones de parametrización y migraciones en la Ayuda en Línea 
 ## ¿Cómo Hacerlo?
   *[¿Cómo Generar días de Vacaciones por Período?](wiki:NucleusRH.Base.Vacaciones.GenerarVacacionesPorPeriodo)
   *[¿Cómo Cargar Solicitudes de Vacaciones?](wiki:NucleusRH.Base.Vacaciones.SolicitarVacaciones)
-  *[¿Cómo Aprobar o Rechazar Solicitudes de Vacaciones?](wiki:NucleusRH.Base.Vacaciones.aprobarSolicitud)
+
+  *[¿Cómo cancelar una solicitud de vacaciones?](wiki:NucleusRH.Base.Vacaciones.DocPaP_CancelarSolicitudVacaciones)
   *[¿Cómo Generar una Licencia de Vacaciones?](wiki:NucleusRH.Base.Vacaciones.GenerarLicencia)
   *[¿Cómo Interrumpir una Licencia de Vacaciones Generada?](wiki:NucleusRH.Base.Vacaciones.InterrumpirLicencia)
   *[¿Cómo Cargar Masivamente Solicitudes de Vacaciones?](wiki:NucleusRH.Base.Vacaciones.CargaMasivaVacac)

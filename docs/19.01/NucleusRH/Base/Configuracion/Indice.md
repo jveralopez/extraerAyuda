@@ -1,4 +1,4 @@
-# Configuración
+﻿# Configuración
 {{  skin:./Menu/cfg_n.jpg}}
 Desde este módulo podrá ver y editar las configuraciones del sistema
 
@@ -26,4 +26,6 @@ No existen definiciones de Interfaces en la Ayuda en Línea para el módulo Conf
   *[001 - Listado de programaciones](wiki:NucleusRH.Base.Configuracin.RepAlertas)
 
 ## ¿Cómo Hacerlo?
-No existe ningún documento "paso a paso" definido en la Ayuda en Línea para el módulo Configuración.
+  *[¿Cómo configurar Alertas?](wiki:NucleusRH.Base.Configuracin.DocPaP_Alertas)
+  *[¿Cómo asignar cuentas a una alerta?](wiki:NucleusRH.Base.Configuracin.AsigCtasaAlertas)
+  *[¿Cómo configurar GadGets?](wiki:NucleusRH.Base.Configuracin.DocPaP_Gadgets)

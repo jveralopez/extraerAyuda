@@ -1,4 +1,4 @@
-# Administración del Personal
+﻿# Administración del Personal
 La administración correcta y centralizada de los datos del Personal elimina la duplicación del ingreso de datos, la posibilidad de errores y mejora la precisión y la disponibilidad de la información. 
 
 Este módulo, permite mantener los datos del Personal (Currículum, Familiares, Antecedentes, Trayectoria dentro de la Empresa, Remuneraciones, Competencias, etc.); registrar Egresos/Re-Ingresos del Personal; gestionar Licencias y Ausencias; etc.
@@ -21,6 +21,8 @@ Este módulo, permite mantener los datos del Personal (Currículum, Familiares, 
 
 ## Procedimientos
   *[Alta de nuevo Legajo](wiki:NucleusRH.Base.Personal.Legajo)
+  *[Dar de alta un Legajo](wiki:NucleusRH.Base.Personal.DocPaP_AltaLegajo)
+  *[Ingresar un nuevo empleado al sistema](wiki:NucleusRH.Base.Personal.DocPaP_altaNuevoEmpleado)
   *[Egresar un Legajo](wiki:NucleusRH.Base.Personal.EgresarLegajo)
   *[Agregar Convenio o Categoría](wiki:NucleusRH.Base.Personal.CategLegajo)
   *[Asignar una nueva Categoría a los Legajos](wiki:NucleusRH.Base.Personal.CategLegajo)
@@ -79,13 +81,18 @@ Este módulo, permite mantener los datos del Personal (Currículum, Familiares, 
 
 
 ## ¿Cómo Hacerlo?
+
+  *[¿Cómo modificar o consultar un Legajo?](wiki:NucleusRH.Base.Personal.DocPaP_ModificarLegajo)
+
+  *[¿Cómo egresar un Legajo?](wiki:NucleusRH.Base.Personal.EgresarLegajo)
   *[¿Cómo activar a un Legajo que se egreso por error?](wiki:NucleusRH.Base.Personal.DocPaP_Activarlegajo)
   *[¿Cómo cambiar la fecha de ingreso de un Legajo?](wiki:NucleusRH.Base.Personal.DocPaP_cambiarFechaIngreso)
   *[¿Cómo cargar antigüedad reconocida a un Legajo?](wiki:NucleusRH.Base.Personal.DocPaP_AntiguedadReconocido)
   *[¿Cómo agregar modalidades de contratación a la lista?](wiki:NucleusRH.Base.Personal.DocPaP_AddModalidadesDeContrato)
   *[Reporte para validar datos](wiki:NucleusRH.Base.Personal.DocPaP_ValidarDatos)
   *[¿Cómo informar que una persona se jubiló?](wiki:NucleusRH.Base.Personal.DocPaP_informarJubilacion)
-  *[¿Cómo ingresar un nuevo empleado al sistema?](wiki:NucleusRH.Base.Personal.DocPaP_altaNuevoEmpleado)
+
+  *[¿Cómo crear licencias y ausencias?](wiki:NucleusRH.Base.Personal.DocPaP_LicenciasAusencias)
   *[¿Cómo agregar contratos en tipos de contrato?](wiki:NucleusRH.Base.Personal.DocPaP_agregarContratosaTipoContrato)
   *[¿Cómo cargar una licencia por maternidad?](wiki:NucleusRH.Base.Personal.DocPaP_cargaLicporMaternidad)
   *[¿Cómo egresar Legajos masivamente mediante interfaz?](wiki:NucleusRH.Base.Personal.DocPaP_EgresarMasivLegajos)
